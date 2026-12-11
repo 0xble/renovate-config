@@ -194,6 +194,25 @@
       ]
     },
     {
+      "description": "Go toolchain minor and major updates join the weekly PR that never automerges. This rule precedes the patch rule so patches still win",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ],
+      "groupName": "runtimes and major updates",
+      "groupSlug": "runtimes-major",
+      "automerge": false,
+      "labels": [
+        "dependencies"
+      ],
+      "group": {
+        "branchTopic": "runtimes-major"
+      }
+    },
+    {
       "description": "Go toolchain patch releases carry security fixes. They skip the weekly window and release hold and automerge through the repository's queue after its full gate. Go minor and major updates stay in the weekly non-automerge group",
       "matchDatasources": [
         "golang-version"
