@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>0xble/renovate-config"
+  ],
+  "automerge": false,
+  "platformAutomerge": false,
+  "prConcurrentLimit": 1,
+  "lockFileMaintenance": {
+    "enabled": false,
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "description": "Disable routine updates, vulnerabilityAlerts re-enables security fixes",
+      "matchPackageNames": [
+        "*"
+      ],
+      "enabled": false,
+      "automerge": false
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "groupName": "security fixes",
+    "groupSlug": "security"
+  }
+}

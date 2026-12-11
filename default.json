@@ -1,0 +1,206 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/Los_Angeles",
+  "schedule": [
+    "* 0-6 * * 1"
+  ],
+  "minimumReleaseAge": "3 days",
+  "automerge": false,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": true,
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 1,
+  "rebaseWhen": "conflicted",
+  "dependencyDashboard": true,
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-6 1 * *"
+    ],
+    "automerge": true,
+    "labels": [
+      "renovate/automerge"
+    ]
+  },
+  "customManagers": [
+    {
+      "description": "Trigger.dev CLI pinned in scripts and workflows, bumped with the SDK",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)package\\.json$/",
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "trigger\\.dev@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "trigger.dev",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "description": "Supabase CLI version passed to supabase/setup-cli",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses:\\s*supabase/setup-cli@[^\\n]*\\n(?:[ \\t]+[A-Za-z-]+:[^\\n]*\\n)*?[ \\t]+version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "supabase/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Supabase CLI release tarball pinned by URL, which also names the version in the file",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "supabase/cli/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/supabase_\\d+\\.\\d+\\.\\d+_linux_amd64\\.tar\\.gz"
+      ],
+      "autoReplaceStringTemplate": "supabase/cli/releases/download/v{{{newValue}}}/supabase_{{{newValue}}}_linux_amd64.tar.gz",
+      "depNameTemplate": "supabase/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One weekly PR for all non-major library updates, merged by the repository's queue after its full gate",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "pinDigest"
+      ],
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major",
+      "automerge": true,
+      "labels": [
+        "renovate/automerge"
+      ]
+    },
+    {
+      "description": "oxlint and its plugin package move together",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "oxlint",
+      "groupSlug": "oxlint",
+      "matchDepNames": [
+        "oxlint",
+        "/^@oxlint\\//"
+      ]
+    },
+    {
+      "description": "Supabase CLI and supabase/setup-cli move together and stay on 2.x",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "pinDigest"
+      ],
+      "groupName": "supabase cli",
+      "groupSlug": "supabase-cli",
+      "matchDepNames": [
+        "supabase",
+        "supabase/cli",
+        "supabase/setup-cli"
+      ]
+    },
+    {
+      "description": "Supabase CLI stays on 2.x",
+      "allowedVersions": "/^2\\./",
+      "matchDepNames": [
+        "supabase",
+        "supabase/cli"
+      ]
+    },
+    {
+      "description": "Every major update shares 1 weekly PR that never automerges",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "runtimes and major updates",
+      "groupSlug": "runtimes-major",
+      "automerge": false,
+      "labels": [
+        "dependencies"
+      ],
+      "group": {
+        "branchTopic": "runtimes-major"
+      }
+    },
+    {
+      "description": "Runtimes and toolchains, at any version, share the weekly PR that never automerges",
+      "groupName": "runtimes and major updates",
+      "groupSlug": "runtimes-major",
+      "automerge": false,
+      "labels": [
+        "dependencies"
+      ],
+      "matchDepNames": [
+        "node",
+        "nodejs",
+        "python",
+        "bun",
+        "oven/bun",
+        "oven-sh/bun",
+        "uv",
+        "astral-sh/uv",
+        "ansible",
+        "ansible-core",
+        "docker",
+        "docker/docker"
+      ],
+      "group": {
+        "branchTopic": "runtimes-major"
+      }
+    },
+    {
+      "description": "Container images are runtimes",
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "runtimes and major updates",
+      "groupSlug": "runtimes-major",
+      "automerge": false,
+      "labels": [
+        "dependencies"
+      ],
+      "group": {
+        "branchTopic": "runtimes-major"
+      }
+    },
+    {
+      "description": "Trigger.dev SDK packages and CLI are 1 group at 1 version. Production deploys follow the merge, so it never automerges",
+      "groupName": "trigger.dev",
+      "groupSlug": "trigger-dev",
+      "automerge": false,
+      "labels": [
+        "dependencies"
+      ],
+      "matchDepNames": [
+        "trigger.dev",
+        "/^@trigger\\.dev\\//"
+      ]
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [],
+    "minimumReleaseAge": null,
+    "groupName": "security fixes",
+    "groupSlug": "security",
+    "dependencyDashboardApproval": false,
+    "prConcurrentLimit": 1
+  }
+}
