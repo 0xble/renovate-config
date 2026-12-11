@@ -192,12 +192,42 @@
         "trigger.dev",
         "/^@trigger\\.dev\\//"
       ]
+    },
+    {
+      "description": "Go toolchain patch releases carry security fixes. They skip the weekly window and release hold and automerge through the repository's queue after its full gate. Go minor and major updates stay in the weekly non-automerge group",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "matchManagers": [
+        "gomod",
+        "mise",
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "go toolchain + security",
+      "groupSlug": "go-toolchain-security",
+      "schedule": [
+        "at any time"
+      ],
+      "minimumReleaseAge": null,
+      "automerge": true,
+      "labels": [
+        "renovate/automerge",
+        "security"
+      ]
     }
   ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": [],
     "minimumReleaseAge": null,
+    "automerge": true,
+    "labels": [
+      "renovate/automerge",
+      "security"
+    ],
     "groupName": "security fixes",
     "groupSlug": "security",
     "dependencyDashboardApproval": false,

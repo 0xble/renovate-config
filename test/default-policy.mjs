@@ -19,4 +19,16 @@ assert.ok(rule('runtimes and major updates').some((r) => r.matchUpdateTypes?.inc
 assert.ok(rule('trigger.dev').some((r) => r.matchDepNames?.includes('trigger.dev')), 'trigger.dev CLI is grouped with the SDK');
 assert.ok(rule('runtimes and major updates').every((r) => r.group?.branchTopic === 'runtimes-major'), 'majors and runtime minors share 1 branch, not a separate major- branch');
 assert.equal(config.vulnerabilityAlerts.enabled, true, 'vulnerability alerts stay on');
+assert.equal(config.vulnerabilityAlerts.automerge, true, 'security fixes automerge through the repository queue');
+assert.deepEqual(config.vulnerabilityAlerts.labels, ['renovate/automerge', 'security'], 'security fixes carry the automerge and security labels');
+const [go] = rule('go toolchain + security');
+assert.ok(go, 'go toolchain rule exists');
+assert.deepEqual(go.matchDatasources, ['golang-version'], 'go rule matches the Go toolchain datasource');
+assert.deepEqual(go.matchManagers, ['gomod', 'mise', 'github-actions'], 'go rule matches the toolchain pin managers');
+assert.deepEqual(go.matchUpdateTypes, ['patch'], 'only Go patch releases automerge; minor and major stay weekly');
+assert.deepEqual(go.schedule, ['at any time'], 'go patches skip the weekly window');
+assert.equal(go.minimumReleaseAge, null, 'go patches skip the release hold');
+assert.equal(go.automerge, true, 'go patches automerge');
+assert.ok(go.labels.includes('renovate/automerge'), 'go patches carry the automerge label');
+assert.ok(config.packageRules.indexOf(config.packageRules.find((r) => r.groupName === 'go toolchain + security')) > config.packageRules.findIndex((r) => r.groupName === 'non-major dependencies'), 'go rule follows the non-major rule so it wins');
 console.log('default policy passed');
