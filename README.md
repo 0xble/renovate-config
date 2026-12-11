@@ -19,7 +19,7 @@ Never automerged, each in its own weekly group:
 
 Also grouped: `oxlint` with `@oxlint/plugins`, and `supabase cli` (the `supabase/setup-cli` action, its `version:` input and a pinned release tarball URL) on 2.x only.
 
-GitHub Dependabot alerts and OSV alerts bypass the weekly window and release hold. Non-major fixes retain automerge, major fixes do not. Security fixes share 1 PR per repository. Up to 3 Renovate PRs may be open at once. The Dependency Dashboard issue is on.
+GitHub Dependabot alerts and OSV alerts bypass the weekly window and release hold. Security fixes share 1 PR per repository, carry the `renovate/automerge` and `security` labels, and automerge through the repository's queue after its full gate. Go toolchain patch releases (`go` in `go.mod`, `mise` and GitHub Actions) follow the same route in the `go toolchain + security` group at any time with no release hold. Go minor and major updates stay in the weekly non-automerge group. Up to 3 Renovate PRs may be open at once. The Dependency Dashboard issue is on.
 
 A repository whose merges need a person sets `automerge` to `false` in its own `renovate.json` and extends this preset otherwise.
 

@@ -16,5 +16,8 @@ assert.equal(config.vulnerabilityAlerts.enabled, true, 'security-only must keep 
 assert.equal(config.vulnerabilityAlerts.automerge, false, 'security fixes must never automerge');
 assert.equal(config.vulnerabilityAlerts.groupName, 'security fixes', 'security fixes must share 1 PR per repository');
 assert.equal(config.prConcurrentLimit, 1, 'security-only must keep at most 1 open Renovate PR');
+assert.deepEqual(config.vulnerabilityAlerts.labels, ['security'], 'security-only fixes must not carry the automerge label the default preset adds');
+assert.equal(allPackagesRule.automerge, false, 'the all-packages rule also overrides the default go toolchain automerge');
+
 
 console.log('security-only explicit no-automerge policy passed');

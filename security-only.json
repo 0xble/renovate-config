@@ -24,6 +24,9 @@
     "enabled": true,
     "automerge": false,
     "groupName": "security fixes",
-    "groupSlug": "security"
+    "groupSlug": "security",
+    "labels": [
+      "security"
+    ]
   }
 }
