@@ -194,6 +194,19 @@
       ]
     },
     {
+      "description": "Let Renovate propose updates to the go directive. The Go update-type rules below decide each update's group and merge policy",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "go"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
+    {
       "description": "Go toolchain minor and major updates join the weekly PR that never automerges. This rule precedes the patch rule so patches still win",
       "matchDatasources": [
         "golang-version"
