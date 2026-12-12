@@ -28,6 +28,9 @@ assert.deepEqual(goDirective.matchDepNames, ['go'], 'go directive rule matches o
 assert.deepEqual(goDirective.matchDepTypes, ['golang'], 'go directive rule excludes the exact toolchain directive');
 assert.equal(goDirective.rangeStrategy, 'bump', 'go directive updates are proposed');
 assert.equal(goDirective.matchUpdateTypes, undefined, 'go directive rule applies before an update type exists');
+const goSeparate = config.packageRules.find((r) => r.separateMinorPatch === true);
+assert.deepEqual(goSeparate?.matchDatasources, ['golang-version'], 'Go patches are proposed separately from a newer Go minor');
+assert.equal(goSeparate.matchUpdateTypes, undefined, 'separate-patch rule applies before an update type exists');
 const [go] = rule('go toolchain + security');
 assert.ok(go, 'go toolchain rule exists');
 assert.deepEqual(go.matchDatasources, ['golang-version'], 'go rule matches the Go toolchain datasource');
