@@ -21,6 +21,16 @@ assert.ok(rule('runtimes and major updates').every((r) => r.group?.branchTopic =
 assert.equal(config.vulnerabilityAlerts.enabled, true, 'vulnerability alerts stay on');
 assert.equal(config.vulnerabilityAlerts.automerge, true, 'security fixes automerge through the repository queue');
 assert.deepEqual(config.vulnerabilityAlerts.labels, ['renovate/automerge', 'security'], 'security fixes carry the automerge and security labels');
+const goDirective = config.packageRules.find((r) => r.matchDepTypes?.includes('golang'));
+assert.ok(goDirective, 'go directive rule exists');
+assert.deepEqual(goDirective.matchManagers, ['gomod'], 'go directive rule is scoped to go.mod');
+assert.deepEqual(goDirective.matchDepNames, ['go'], 'go directive rule matches only the go directive');
+assert.deepEqual(goDirective.matchDepTypes, ['golang'], 'go directive rule excludes the exact toolchain directive');
+assert.equal(goDirective.rangeStrategy, 'bump', 'go directive updates are proposed');
+assert.equal(goDirective.matchUpdateTypes, undefined, 'go directive rule applies before an update type exists');
+const goSeparate = config.packageRules.find((r) => r.separateMinorPatch === true);
+assert.deepEqual(goSeparate?.matchDatasources, ['golang-version'], 'Go patches are proposed separately from a newer Go minor');
+assert.equal(goSeparate.matchUpdateTypes, undefined, 'separate-patch rule applies before an update type exists');
 const [go] = rule('go toolchain + security');
 assert.ok(go, 'go toolchain rule exists');
 assert.deepEqual(go.matchDatasources, ['golang-version'], 'go rule matches the Go toolchain datasource');
