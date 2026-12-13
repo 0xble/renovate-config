@@ -5,6 +5,7 @@ const config = JSON.parse(await readFile(new URL('../default.json', import.meta.
 const rule = (group) => config.packageRules.filter((r) => r.groupName === group);
 
 assert.equal(config.dependencyDashboard, true, 'dashboard must be on');
+assert.equal(config.internalChecksFilter, 'strict', 'Renovate creates no branch until the release-age check passes');
 assert.equal(config.platformAutomerge, true, 'routine updates use platform automerge');
 assert.ok(rule('non-major dependencies').every((r) => r.automerge === true), 'non-major group automerges');
 for (const group of ['runtimes and major updates', 'trigger.dev']) {
