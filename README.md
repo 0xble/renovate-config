@@ -10,7 +10,7 @@ Shared dependency-update policy for Brian's repositories.
 }
 ```
 
-Routine updates run Mondays from 12 AM to 7 AM America/Los_Angeles after a 3-day release hold. Non-major library updates share 1 PR labeled `renovate/automerge`. Renovate enables GitHub platform automerge on it, and the repository's Mergify queue merges it only after the queue's full exact-head gate. Lockfile maintenance runs on the first day of each month and follows the same route.
+Routine updates run Mondays from 12 AM to 7 AM America/Los_Angeles after a 3-day release hold. `internalChecksFilter` is `strict`, so Renovate creates no branch or PR for an update until its release hold has passed. Non-major library updates share 1 PR labeled `renovate/automerge`. Renovate enables GitHub platform automerge on it, and the repository's Mergify queue merges it only after the queue's full exact-head gate. Lockfile maintenance runs on the first day of each month and follows the same route.
 
 Never automerged, each in its own weekly group:
 
