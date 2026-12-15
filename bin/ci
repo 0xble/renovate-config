@@ -3,8 +3,6 @@
 #   preflight  validate both presets and run the policy tests
 #   gate       exact-SHA merge requirement: the same checks on a clean tree at the expected SHA
 # Usage: bin/ci preflight|gate [expected-sha]
-# A local gate run with an expected SHA writes a readiness receipt under
-# ${XDG_STATE_HOME:-~/.local/state}/ci-receipts. CI=true or CI_SKIP_LOCAL_RECEIPT=true skips it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -24,25 +22,8 @@ checks() {
   node test/security-only-policy.mjs
 }
 
-write_local_receipt() {
-  [ -n "$expected_sha" ] && [ "${CI:-}" != true ] && [ "${GITHUB_ACTIONS:-}" != true ] && [ "${CI_SKIP_LOCAL_RECEIPT:-}" != true ] || return 0
-  local remote owner repo branch dir
-  remote="$(git remote get-url origin)"; remote="${remote%/}"; remote="${remote%.git}"
-  repo="$(printf '%s' "${remote##*/}" | tr '[:upper:]' '[:lower:]')"
-  owner="${remote%/*}"; owner="$(printf '%s' "${owner##*[:/]}" | tr '[:upper:]' '[:lower:]')"
-  branch="$(git branch --show-current)"
-  dir="${CI_RECEIPT_ROOT:-${XDG_STATE_HOME:-$HOME/.local/state}/ci-receipts}/$owner/$repo"
-  mkdir -p "$dir"
-  (
-    umask 077
-    printf '{\n  "schema_version": 1,\n  "repository": "%s/%s",\n  "sha": "%s",\n  "branch": "%s",\n  "command": "./bin/ci gate",\n  "gate_exit": 0,\n  "clean_tracked_tree": true,\n  "timestamp": "%s"\n}\n' \
-      "$owner" "$repo" "$expected_sha" "$branch" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$dir/$expected_sha.json.tmp.$$"
-  )
-  mv -f "$dir/$expected_sha.json.tmp.$$" "$dir/$expected_sha.json"
-}
-
 case "$profile" in
   preflight) checks ;;
-  gate) assert_candidate; checks; assert_candidate; write_local_receipt ;;
+  gate) assert_candidate; checks; assert_candidate ;;
   *) echo "usage: bin/ci preflight|gate [expected-sha]" >&2; exit 2 ;;
 esac
