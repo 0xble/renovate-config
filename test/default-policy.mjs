@@ -49,4 +49,5 @@ assert.equal(goNonPatch.groupName, 'runtimes and major updates', 'go minor and m
 assert.equal(goNonPatch.automerge, false, 'go minor and major never automerge');
 assert.equal(goNonPatch.group?.branchTopic, 'runtimes-major', 'go minor and major share the runtime branch');
 assert.ok(config.packageRules.indexOf(goNonPatch) < config.packageRules.indexOf(config.packageRules.find((r) => r.groupName === 'go toolchain + security')), 'go patch rule comes last so patches win');
+assert.ok(config.postUpdateOptions?.includes('gomodTidy'), 'Go module updates, security fixes included, run go mod tidy so go.sum passes the tidy check');
 console.log('default policy passed');
