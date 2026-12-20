@@ -18,6 +18,9 @@
   "dependencyDashboard": true,
   "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
